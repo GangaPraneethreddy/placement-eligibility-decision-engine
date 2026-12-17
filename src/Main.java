@@ -9,26 +9,18 @@ public class Main {
         int graduationYear = sc.nextInt();
 
         Candidate candidate = new Candidate(
-            name,
-            percentage,
-            backlogs,
-            graduationYear
-        );
+                name,
+                percentage,
+                backlogs,
+                graduationYear);
         Job job = new Job(
-            "Infosys",
-            "Java Developer",
-            65.0,
-            0,
-            2026
-        );
+                "Infosys",
+                "Java Developer",
+                65.0,
+                0,
+                2026);
 
-        boolean percentagePass = candidate.getPercentage() >= job.getMinimumPercentage();
-
-        boolean backlogPass= candidate.getBacklogs() <= job.getMaximumBacklogs();
-
-        boolean yearPass= candidate.getGraduationYear() == job.getRequiredGraduationYear();
-
-        boolean eligible = percentagePass && backlogPass && yearPass;
+        EligibilityChecker checker = new EligibilityChecker();
 
         System.out.println("=============================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
@@ -38,30 +30,12 @@ public class Main {
         System.out.println("Company: " + job.getCompany());
         System.out.println("Role: " + job.getRole());
         System.out.println();
-
-        if(percentagePass){
-            System.out.println("Percentage :PASS");
-        }else{
-            System.out.println("Percentage :FAIL");
-        }
-
-        if(backlogPass){
-            System.out.println("Percentage :PASS");
-        }else{
-            System.out.println("Percentage :FAIL");
-        }
-
-        if(yearPass){
-            System.out.println("Percentage :PASS");
-        }else{
-            System.out.println("Percentage :FAIL");
-        }
-
+        boolean eligible = checker.evaluate(candidate, job);
         System.out.println();
 
-        if(eligible){
+        if (eligible) {
             System.out.println("Final Result : ELIGIBLE");
-        }else{
+        } else {
             System.out.println("Final Result : NOT ELIGIBLE");
         }
 
